@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { copyFile, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { installWebGLDiagnostics } from './webgl-diagnostics.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 process.chdir(root);
@@ -41,6 +42,8 @@ run('python3', ['tools/prepare_web.py']);
 // Godot's generated references and the custom loader resolve relative to this entrypoint.
 const entry = 'build/web' + '/index.html';
 let html = await readFile(entry, 'utf8');
+if (!html.includes('</canvas>')) throw new Error('Missing game canvas in the exported shell');
+html = html.replace('</canvas>', `</canvas>\n<script>(${installWebGLDiagnostics.toString()})();</script>`);
 html = html.replace('</head>', `<meta name="funnygames-release" content="${releaseId}">\n<meta name="funnygames-base-path" content="${basePath}">\n</head>`);
 await writeFile(entry, html);
 await cp('build/web', 'dist', { recursive: true });

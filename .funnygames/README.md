@@ -30,6 +30,12 @@ and settings. Browser storage remains local to that origin and embedding context
 The exported `licenses/` directory preserves the game and font licenses/credits,
 plus Godot's MIT license and complete third-party copyright notices from 4.7 stable.
 
+Temporary iPhone diagnosis: append `?diagnostics=1` to a candidate release URL.
+The local **Copy WebGL report** panel observes GL creation, shader calls,
+uploads and context loss without changing renderer settings or save data.
+It sends no telemetry and is inactive on normal URLs. The affected iPhone
+must play and reopen this game, then launch another WebGL game, before promotion.
+
 Validation:
 
 ```sh
