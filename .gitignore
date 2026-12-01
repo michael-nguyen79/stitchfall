@@ -20,3 +20,6 @@ assets_incoming/
 
 # Rendered promo videos, made by the promo pipeline in video-making-skills
 /out/
+
+# Immutable FunnyGames web release output
+/dist/
