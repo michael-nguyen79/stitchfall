@@ -18,8 +18,9 @@ with the release. The GitHub Pages `.nojekyll` marker is omitted. Runtime resour
 
 The existing Compatibility profile stays single threaded, without GDExtensions,
 PWA/service workers, or cross-origin isolation. Android plugins and their credentials
-stay excluded from the public Web pack. The adapter does not modify the existing
-Android or website release workflow.
+stay excluded from the public Web pack. Existing native and web build checks remain
+active. The original Chaosmos website deploy job is restricted to the upstream
+`chaosmos-studio/stitchfall` repository; this fork publishes through its R2 workflow.
 
 Saves keep `user://progress.cfg` (schema version 1), which Godot stores in the
 `/userfs` IndexedDB database at

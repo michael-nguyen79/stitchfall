@@ -1,7 +1,7 @@
 name: CI
 
 # Every push and pull request runs the tests and builds the browser version with its phone check, side by side.
-# A push to main that passes both publishes the browser version to chaosmos.studio/games/stitchfall/play/.
+# In the upstream repository, a passing push to main publishes to chaosmos.studio/games/stitchfall/play/.
 on:
   pull_request:
   push:
@@ -101,7 +101,8 @@ jobs:
 
   deploy:
     needs: [test, web]
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # Only upstream owns this website; forks publish through their own release pipeline.
+    if: github.repository == 'chaosmos-studio/stitchfall' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     concurrency:
